@@ -8,6 +8,7 @@ import { useState } from "react";
 import { getSimulatedStock } from "@/services/productService";
 import { Minus, Plus } from "lucide-react";
 import { renderStars } from "@/utils/starUtils";
+import { toast } from "sonner";
 
 interface ProductCardProps {
   product: Product;
@@ -26,7 +27,9 @@ export default function ProductCard({ product }: ProductCardProps) {
     if (availableStock >= quantity) {
       setIsAdding(true);
       addToCart(product, quantity);
+      toast.success(`${quantity} of ${product.title} added to cart!`);
       setQuantity(1);
+      setIsAdding(false);
     }
   };
 

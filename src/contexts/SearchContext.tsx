@@ -9,6 +9,7 @@ import {
 } from "react";
 import { getAllProducts } from "@/services/productService";
 import { Product } from "@/types";
+import { toast } from "sonner";
 
 interface SearchContextType {
   searchTerm: string;
@@ -35,6 +36,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       setProducts(productsData);
     } catch (error) {
       console.error("Error loading products:", error);
+      toast.error("Failed to load products. Please try again later.");
     }
   };
   useEffect(() => {

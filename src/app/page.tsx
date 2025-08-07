@@ -6,6 +6,7 @@ import { useSearch } from "@/contexts/SearchContext";
 import ProductCard from "@/components/ProductCard";
 import { Product } from "@/types";
 import { ChevronRight } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Home() {
   const { searchTerm, setSearchTerm } = useSearch();
@@ -36,6 +37,7 @@ export default function Home() {
         setFilteredProducts(productsData.slice(0, 3));
       } catch (error) {
         console.error("Error fetching data:", error);
+        toast.error("Failed to load products. Please try again later.");
       } finally {
         setLoading(false);
       }
