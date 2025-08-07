@@ -26,7 +26,7 @@ export const renderStarsWithSize = (
   // Render full stars
   for (let i = 0; i < fullStars; i++) {
     stars.push(
-      <Star key={i} className={`${size} text-yellow-400 fill-current`} />
+      <Star key={i} className={`${size} text-amber-400 fill-current`} />
     );
   }
 
@@ -34,9 +34,9 @@ export const renderStarsWithSize = (
   if (hasHalfStar) {
     stars.push(
       <div key="half" className="relative">
-        <Star className={`${size} text-gray-300`} />
+        <Star className={`${size} text-muted-foreground/30`} />
         <Star
-          className={`${size} text-yellow-400 fill-current absolute top-0 left-0`}
+          className={`${size} text-amber-400 fill-current absolute top-0 left-0`}
           style={{ clipPath: "inset(0 50% 0 0)" }}
         />
       </div>
@@ -46,7 +46,9 @@ export const renderStarsWithSize = (
   // Render empty stars
   const emptyStars = 5 - Math.ceil(rating);
   for (let i = 0; i < emptyStars; i++) {
-    stars.push(<Star key={`empty-${i}`} className={`${size} text-gray-300`} />);
+    stars.push(
+      <Star key={`empty-${i}`} className={`${size} text-muted-foreground/30`} />
+    );
   }
 
   return stars;

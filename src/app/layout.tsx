@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/contexts/CartContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import { SearchProvider } from "@/contexts/SearchContext";
 import { Toaster } from "sonner";
+import Header from "@/components/Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ShopEA - Shopping Cart",
+  title: "MVP - Shopping Cart",
   description: "Modern shopping cart application built with Next.js",
 };
 
@@ -25,14 +28,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <CartProvider>
-          <main className="min-h-screen bg-gray-50">{children}</main>
-          <Toaster position="top-right" richColors />
-        </CartProvider>
+        <ThemeProvider>
+          <SearchProvider>
+            <CartProvider>
+              <div className="min-h-screen">
+                <main>
+                  <Header />
+                  {children}
+                </main>
+              </div>
+              <Toaster position="top-right" richColors />
+            </CartProvider>
+          </SearchProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
